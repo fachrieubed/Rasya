@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Walimatul Khitan - Muhamad Rasya Fauzi</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <style>
+      body {
+        font-family: Poppins, sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      .title-font {
+        font-family: Cinzel, serif;
+      }
+      .gold {
+        color: #d4af37;
+      }
+      .gold-bg {
+        background: #d4af37;
+      }
+      .glow {
+        text-shadow:
+          0 0 10px rgba(212, 175, 55, 0.8),
+          0 0 25px rgba(212, 175, 55, 0.5);
+      }
+      .card {
+        background: #111;
+        border: 1px solid #d4af37;
+        border-radius: 24px;
+      }
+      #particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .envelope {
+        transition: all 1s ease;
+      }
+      .hero-overlay {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.75), #000);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles"></canvas>
+
+    <div id="envelopeScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <div onclick="openEnvelope()" class="envelope cursor-pointer text-center">
+        <div class="w-72 h-44 bg-yellow-700 rounded-lg relative mx-auto"></div>
+        <h2 class="gold glow text-2xl mt-4">📩 Buka Undangan</h2>
+      </div>
+    </div>
+
+    <div id="content" class="hidden relative z-10 max-w-md mx-auto">
+      <section class="relative h-screen">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url(&quot;./assets/img/rasya.jpeg&quot;)"></div>
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative h-full flex flex-col justify-center items-center text-center px-6">
+          <p class="tracking-[5px] uppercase text-sm">Walimatul Khitan</p>
+          <h1 class="title-font text-5xl gold glow mt-3">Muhamad Rasya Fauzi</h1>
+          <p class="mt-3">Putra dari Bapak Fauzi & Ibu Sella</p>
+          <p id="guestName" class="gold mt-5"></p>
+        </div>
+      </section>
+
+      <section class="px-4 -mt-16" data-aos="fade-up">
+        <div class="card p-5">
+          <h3 class="gold text-center mb-4">Menuju Acara</h3>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div>
+              <div id="days" class="gold text-2xl font-bold">00</div>
+              <small>Hari</small>
+            </div>
+            <div>
+              <div id="hours" class="gold text-2xl font-bold">00</div>
+              <small>Jam</small>
+            </div>
+            <div>
+              <div id="minutes" class="gold text-2xl font-bold">00</div>
+              <small>Menit</small>
+            </div>
+            <div>
+              <div id="seconds" class="gold text-2xl font-bold">00</div>
+              <small>Detik</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-4" data-aos="fade-up">
+        <div class="card p-6 text-center">
+          <h2 class="title-font gold text-3xl">Assalamu'alaikum</h2>
+          <p class="mt-4 text-gray-300">Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara Walimatul Khitan putra kami.</p>
+          <h3 class="title-font gold text-4xl mt-5">Muhamad Rasya Fauzi</h3>
+        </div>
+      </section>
+
+      <section class="p-4" data-aos="zoom-in">
+        <div class="card p-6 text-center">
+          <h2 class="title-font gold text-3xl">Detail Acara</h2>
+          <p class="mt-4">📅 Sabtu, 27 Juni 2026</p>
+          <p>🕘 09.00 WIB - Selesai</p>
+          <a href="https://maps.app.goo.gl/gjg8Hr9Tciqm4R518" class="inline-block mt-5 gold-bg text-black px-5 py-3 rounded-full font-semibold">Lihat Lokasi</a>
+        </div>
+      </section>
+
+      <section class="p-4" data-aos="fade-up">
+        <div class="card p-6 text-center">
+          <h2 class="title-font gold text-3xl">Doa Untuk Ananda</h2>
+          <p class="mt-4 text-gray-300">Semoga menjadi anak yang sholeh, berbakti kepada orang tua, sehat, sukses, dan diberkahi Allah SWT. Aamiin.</p>
+        </div>
+      </section>
+
+      <section class="p-4" data-aos="fade-up">
+        <div class="card p-6">
+          <h2 class="title-font gold text-3xl text-center">RSVP</h2>
+          <form onsubmit="sendWA(event)" class="space-y-3 mt-4">
+            <input id="nama" required placeholder="Nama Anda" class="w-full p-3 rounded bg-black border border-yellow-700" />
+            <select id="status" class="w-full p-3 rounded bg-black border border-yellow-700">
+              <option>Hadir</option>
+              <option>Tidak Hadir</option>
+            </select>
+            <button class="w-full gold-bg text-black py-3 rounded font-semibold">Kirim Konfirmasi</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="p-4 pb-10" data-aos="fade-up">
+        <div class="card p-6 text-center">
+          <h2 class="title-font gold text-3xl">Terima Kasih</h2>
+          <p class="mt-4 text-gray-300">Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya.</p>
+          <p class="gold mt-4">Fauzi & Sella</p>
+        </div>
+      </section>
+
+      <audio id="music" loop>
+        <source src="./assets/audio/Maher Zain.mp3" type="audio/mpeg" />
+      </audio>
+
+      <button onclick="toggleMusic()" class="fixed bottom-5 right-5 gold-bg text-black w-12 h-12 rounded-full z-50">🎵</button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+
+      function openEnvelope() {
+        document.getElementById("envelopeScreen").style.opacity = "0";
+        setTimeout(() => {
+          document.getElementById("envelopeScreen").style.display = "none";
+          document.getElementById("content").classList.remove("hidden");
+          document.getElementById("music").play();
+        }, 1000);
+      }
+
+      const p = new URLSearchParams(location.search);
+      const to = p.get("to");
+      if (to) {
+        document.getElementById("guestName").innerHTML = "Kepada Yth. " + to;
+      }
+
+      const target = new Date("2026-06-27T09:00:00").getTime();
+      setInterval(() => {
+        const now = new Date().getTime();
+        const d = target - now;
+        document.getElementById("days").innerHTML = Math.floor(d / 86400000);
+        document.getElementById("hours").innerHTML = Math.floor((d % 86400000) / 3600000);
+        document.getElementById("minutes").innerHTML = Math.floor((d % 3600000) / 60000);
+        document.getElementById("seconds").innerHTML = Math.floor((d % 60000) / 1000);
+      }, 1000);
+
+      function sendWA(e) {
+        e.preventDefault();
+        const nama = document.getElementById("nama").value;
+        const status = document.getElementById("status").value;
+        window.open("https://wa.me/6285776025560?text=" + encodeURIComponent("Assalamu'alaikum, saya " + nama + ". Konfirmasi: " + status));
+      }
+
+      function toggleMusic() {
+        const m = document.getElementById("music");
+        if (m.paused) m.play();
+        else m.pause();
+      }
+
+      const c = document.getElementById("particles");
+      const ctx = c.getContext("2d");
+      function resize() {
+        c.width = innerWidth;
+        c.height = innerHeight;
+      }
+      resize();
+      window.onresize = resize;
+      const parts = [...Array(50)].map(() => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + 1, s: Math.random() + 0.2 }));
+      (function anim() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#d4af37";
+        parts.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, 6.28);
+          ctx.fill();
+          p.y += p.s;
+          if (p.y > innerHeight) p.y = 0;
+        });
+        requestAnimationFrame(anim);
+      })();
+    </script>
+  </body>
+</html>
